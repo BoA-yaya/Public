@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄晓宝 | 电商媒介商务项目报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: var(--darker);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* 动态背景 */
+        .bg-gradient-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* 玻璃拟态卡片 */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(14, 165, 233, 0.5);
+            box-shadow: 0 30px 60px -12px rgba(14, 165, 233, 0.25);
+        }
+        
+        /* 文字渐变 */
+        .text-gradient {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* 数据高亮 */
+        .stat-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 3rem;
+            line-height: 1;
+            background: linear-gradient(180deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* 时间轴 */
+        .timeline-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #0ea5e9 0%, #8b5cf6 50%, transparent 100%);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -5px;
+            width: 12px;
+            height: 12px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            border: 3px solid var(--darker);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+        }
+        
+        /* 标签 */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: #0ea5e9;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .tag:hover {
+            background: rgba(14, 165, 233, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .tag-purple {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+            color: #8b5cf6;
+        }
+        
+        .tag-purple:hover {
+            background: rgba(139, 92, 246, 0.2);
+        }
+        
+        .tag-gold {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #f59e0b;
+        }
+        
+        /* 进度条动画 */
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* 项目卡片 */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.5), transparent);
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+        
+        .metric-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* 导航 */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+        }
+        
+        .nav-visible {
+            transform: translateY(0);
+        }
+        
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        
+        /* 按钮效果 */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-glow:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .stat-number { font-size: 2rem; }
+            .metric-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="bg-gradient-mesh"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="nav-fixed" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gradient">HXB Portfolio</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="#overview" class="hover:text-white transition-colors">概览</a>
+                <a href="#experience" class="hover:text-white transition-colors">经历</a>
+                <a href="#projects" class="hover:text-white transition-colors">项目</a>
+                <a href="#skills" class="hover:text-white transition-colors">能力</a>
+            </div>
+            <button class="btn-glow px-6 py-2 bg-gradient-to-r from-sky-500 to-purple-600 rounded-full text-white font-medium text-sm">
+                下载报告
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-6 inline-block">
+                <span class="tag tag-gold mb-4">6年资深媒介商务</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                <span class="block text-white">黄晓宝</span>
+                <span class="block text-gradient mt-2">电商媒介项目报告</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed">
+                专注家电/母婴/食品行业 · 抖音小红书B站全平台统筹 · 累计管理投放超5000万 · ROI最大化专家
+            </p>
+            
+            <!-- 核心数据展示 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-16">
+                <div class="glass-card rounded-2xl p-6 glass-card-hover">
+                    <div class="stat-number counter" data-target="6">0</div>
+                    <div class="text-slate-400 text-sm mt-2">年行业经验</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 glass-card-hover">
+                    <div class="stat-number counter" data-target="5000">0</div>
+                    <div class="text-slate-400 text-sm mt-2">万+ 投放金额</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 glass-card-hover">
+                    <div class="stat-number counter" data-target="3">0</div>
+                    <div class="text-slate-400 text-sm mt-2">亿+ 销售额</div>
+                </div>
+                <div class="glass-card rounded-2xl p-6 glass-card-hover">
+                    <div class="stat-number text-gradient-gold counter" data-target="4.5">0</div>
+                    <div class="text-slate-400 text-sm mt-2">平均 ROI</div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 text-sm text-slate-500">
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-sky-500 rounded-full"></span>方太</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-purple-500 rounded-full"></span>雀巢</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-orange-500 rounded-full"></span>伊利</span>
+                <span class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full"></span>创维/海尔/格力</span>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 个人优势 Overview -->
+    <section id="overview" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">核心竞争优势</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 优势卡片 1 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">一线品牌资源</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        稳定服务方太、雀巢、伊利等头部品牌，涉及家电、母婴、食品、美妆多行业，具备成熟的品牌服务经验与资源网络。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片 2 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">全平台精通</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        深耕抖音、小红书、B站、快手等平台3-4年，熟练使用巨量广告、千川、云图、星图、蒲公英、花火等全链路投放后台。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片 3 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">数据驱动优化</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        具备完整的营销种草链路经验，从策划、KOL营销、素材管理到广告投流、复盘分析，实现ROI最大化。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片 4 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">客策一体能力</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        直接对接客户需求，协同策划输出营销策略与平台生态分析，深度理解业务目标，确保执行与策略高度一致。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片 5 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">跨部门协同</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        擅长协调策划、投流、第三方供应商多方配合，保证需求无误且目标一致，具备优秀的项目管理与沟通能力。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片 6 -->
+                <div class="glass-card rounded-2xl p-8 glass-card-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">市场洞察</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        利用第三方工具深度调研行业流量表现、竞争格局，扩展关键词策略，高效定制投放策略，持续提升营销效率。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历时间轴 -->
+    <section id="experience" class="py-24 px-6 bg-slate-900/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">职业经历</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="relative space-y-12 pl-8 md:pl-0">
+                <div class="timeline-line hidden md:block" style="left: 50%; transform: translateX(-50%);"></div>
+                
+                <!-- 经历 1 -->
+                <div class="relative md:flex items-center justify-between group">
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-sky-500 rounded-full border-4 border-slate-900 z-10 shadow-lg shadow-sky-500/50"></div>
+                    
+                    <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                        <div class="glass-card rounded-2xl p-6 glass-card-hover inline-block text-left md:text-right">
+                            <span class="text-sky-400 text-sm font-semibold">2025.03 - 2025.09</span>
+                            <h3 class="text-xl font-bold text-white mt-1">媒介统筹</h3>
+                            <p class="text-slate-400 text-sm mt-1">精实（深圳）文化科技集团</p>
+                            <div class="mt-3 flex flex-wrap gap-2 justify-start md:justify-end">
+                                <span class="tag text-xs">方太</span>
+                                <span class="tag text-xs">创维</span>
+                                <span class="tag text-xs">海尔</span>
+                                <span class="tag text-xs">格力</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-5/12 md:pl-12">
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            专注家电行业品牌内容营销整合，负责媒介板块整体统筹与执行，涉及抖音、小红书、B站全平台，联合策划、投放、KOL跨部门协作，主导客户达成种草营销目的。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 经历 2 -->
+                <div class="relative md:flex items-center justify-between flex-row-reverse group">
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-500 rounded-full border-4 border-slate-900 z-10 shadow-lg shadow-purple-500/50"></div>
+                    
+                    <div class="md:w-5/12 md:text-left mb-4 md:mb-0">
+                        <div class="glass-card rounded-2xl p-6 glass-card-hover inline-block">
+                            <span class="text-purple-400 text-sm font-semibold">2022.01 - 2025.02</span>
+                            <h3 class="text-xl font-bold text-white mt-1">项目管理</h3>
+                            <p class="text-slate-400 text-sm mt-1">深圳图星科技网络有限公司</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="tag tag-purple text-xs">伊利</span>
+                                <span class="tag tag-purple text-xs">雀巢</span>
+                                <span class="tag tag-purple text-xs">抖音</span>
+                                <span class="tag tag-purple text-xs">快手</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-5/12 md:text-right md:pr-12">
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            3年服务伊利集团，1年服务雀巢集团，负责抖音、快手内容营销整合项目统筹管理。带领3-6人项目小组，线上促成达人合作，线下落地溯源直播，达成品宣目的。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 经历 3 -->
+                <div class="relative md:flex items-center justify-between group">
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-orange-500 rounded-full border-4 border-slate-900 z-10 shadow-lg shadow-orange-500/50"></div>
+                    
+                    <div class="md:w-5/12 md:text-right mb-4 md:mb-0">
+                        <div class="glass-card rounded-2xl p-6 glass-card-hover inline-block text-left md:text-right">
+                            <span class="text-orange-400 text-sm font-semibold">2019.08 - 2021.12</span>
+                            <h3 class="text-xl font-bold text-white mt-1">项目执行</h3>
+                            <p class="text-slate-400 text-sm mt-1">深圳豌豆尖尖网络技术有限公司</p>
+                            <div class="mt-3 flex flex-wrap gap-2 justify-start md:justify-end">
+                                <span class="tag tag-gold text-xs">京东</span>
+                                <span class="tag tag-gold text-xs">抖音</span>
+                                <span class="tag tag-gold text-xs">快手</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-5/12 md:pl-12">
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            负责京东侧商家联合活动，整理商家电商广告投放需求；抖音快手侧负责落地品牌品宣活动，含达人合作、线下活动推广、店铺自播管理。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重点项目 -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">标杆项目案例</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-purple-600 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-400">数据驱动的品效合一实战成果</p>
+            </div>
+            
+            <!-- 项目 1: 方太 -->
+            <div class="project-card glass-card rounded-3xl p-8 md:p-12 mb-8 glass-card-hover">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center text-white font-bold text-xl">方</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">方太灶具新品上市</h3>
+                                <p class="text-slate-400 text-sm">抖音·小红书·B站 三平台统筹</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                2025年 Q1-Q2
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                预算 260万 | 种草 180万
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag text-xs">防干烧燃气灶</span>
+                            <span class="tag text-xs">中高端定位</span>
+                            <span class="tag text-xs">中产人群</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-sky-400">3220万+</div>
+                                <div class="text-xs text-slate-500 mt-1">品牌曝光</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-purple-400">33万+</div>
+                                <div class="text-xs text-slate-500 mt-1">互动量</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-green-400">4.5</div>
+                                <div class="text-xs text-slate-500 mt-1">整体 ROI</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-orange-400">850万</div>
+                                <div class="text-xs text-slate-500 mt-1">成交额</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span>
+                                    项目策略
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    从"安全灶"差异化切入，对比凸显防干烧核心卖点，确定中高端产品定位面向中产人群；拟定产品brief实现卖点可视化，确保达人精准传播品牌形象。
+                                </p>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>
+                                    执行亮点
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    筛选BD符合品牌调性的测评、家居达人，严格内容质量把控；结案复盘提炼达人内容精华，内容爆款率80%，CPM 140（考核250），CPE 14（考核21），超额完成KPI。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 项目 2: 伊利 -->
+            <div class="project-card glass-card rounded-3xl p-8 md:p-12 mb-8 glass-card-hover border-purple-500/20">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-600 to-green-800 rounded-xl flex items-center justify-center text-white font-bold text-xl">伊</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">伊利品牌自播搭建</h3>
+                                <p class="text-slate-400 text-sm">抖音·快手 旗舰店从0到1</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                年度全案营销
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                液态奶/成人粉/婴儿粉
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag tag-purple text-xs">年度代运营</span>
+                            <span class="tag tag-purple text-xs">明星活动</span>
+                            <span class="tag tag-purple text-xs">官方服务商</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-purple-400">4000+</div>
+                                <div class="text-xs text-slate-500 mt-1">直播小时</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-sky-400">400+</div>
+                                <div class="text-xs text-slate-500 mt-1">短视频</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-orange-400">600+</div>
+                                <div class="text-xs text-slate-500 mt-1">达人场次</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-green-400">3亿+</div>
+                                <div class="text-xs text-slate-500 mt-1">销售额</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>
+                                    项目描述
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    搭建品牌调性直播间，完成伊利首个抖音旗舰店、首个快手旗舰店从0到1的打造；对运营现状进行调整重塑，寻找品牌调性达人进行带货直播，促成销售。
+                                </p>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-sky-500 rounded-full"></span>
+                                    核心成果
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    成为年度全案营销代运营、电商部门明星活动承办服务商、抖音快手达人媒介官方服务商；项目进度把控、费用管理、KOL筛选BD，保证项目KPI超标达成。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 项目 3: 雀巢 -->
+            <div class="project-card glass-card rounded-3xl p-8 md:p-12 mb-8 glass-card-hover border-orange-500/20">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 rounded-xl flex items-center justify-center text-white font-bold text-xl">雀</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">雀巢水解奶粉营销</h3>
+                                <p class="text-slate-400 text-sm">抖音达人种草与流量赋能</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                2024年度项目
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                部分水解奶粉
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag tag-gold text-xs">IP挑战赛</span>
+                            <span class="tag tag-gold text-xs">千川投流</span>
+                            <span class="tag tag-gold text-xs">5A人群</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-orange-400">200+</div>
+                                <div class="text-xs text-slate-500 mt-1">合作达人</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-red-400">2亿+</div>
+                                <div class="text-xs text-slate-500 mt-1">播放量</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-yellow-400">1000万+</div>
+                                <div class="text-xs text-slate-500 mt-1">互动量</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-green-400">3000万+</div>
+                                <div class="text-xs text-slate-500 mt-1">拉新人群</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                                    营销策略
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    提升目标人群对部分水解及预防过敏奶粉的认知，扩大品牌声量激活消费需求；长线管理KOL视频素材，利用千川、巨量广告等工具扩大品牌5A人群资产。
+                                </p>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                                    执行管理
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    项目统筹含进度把控、费用管理、风险预警；参与制定产品营销策略、拟定brief；KOL筛选BD、协调内部与第三方机构配合；定期复盘保证项目KPI达成。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 项目 4: 亚力克山大 -->
+            <div class="project-card glass-card rounded-3xl p-8 md:p-12 glass-card-hover border-pink-500/20">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/3">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-600 to-rose-700 rounded-xl flex items-center justify-center text-white font-bold text-xl">亚</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">亚力克山大×伊利</h3>
+                                <p class="text-slate-400 text-sm">达人进品牌直播间</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                主题活动
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-slate-400">
+                                <svg class="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                                </svg>
+                                "陛下请喝奶"
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag text-xs" style="background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); color: #ec4899;">线上线下联动</span>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3">
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-pink-400">数十→1000</div>
+                                <div class="text-xs text-slate-500 mt-1">在线人数峰值</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="text-2xl font-bold text-rose-400">1万+</div>
+                                <div class="text-xs text-slate-500 mt-1">视频点赞</div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                                <h4 class="text-sm font-semibold text-white mb-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-pink-500 rounded-full"></span>
+                                    项目执行
+                                </h4>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    整合线上线下资源，把控节点完成营销活动；线上包含星图达人筛选、视频脚本创作、活动环节策划、宣发物料，线下安排设备、场地、人员等全流程管理。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能雷达 -->
+    <section id="skills" class="py-24 px-6 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">专业能力模型</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-sky-500 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 技能进度条 -->
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-8 text-white">平台工具熟练度</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-300">巨量广告/千川/云图</span>
+                                <span class="text-sm text-sky-400">95%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-300">抖音星图/小红书蒲公英</span>
+                                <span class="text-sm text-purple-400">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-300">B站花火/快手磁力聚星</span>
+                                <span class="text-sm text-orange-400">88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium text-slate-300">数据分析与复盘</span>
+                                <span class="text-sm text-green-400">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 能力标签云 -->
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-8 text-white">核心工作流</h3>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-gradient-to-r from-sky-500/20 to-blue-500/20 border border-sky-500/30 rounded-full text-sky-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">营销策略制定</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-full text-purple-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">KOL筛选BD</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-500/30 rounded-full text-orange-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">Brief撰写</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-full text-green-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">内容质量把控</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-pink-500/20 to-rose-500/20 border border-pink-500/30 rounded-full text-pink-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">项目统筹管理</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-indigo-500/20 to-blue-500/20 border border-indigo-500/30 rounded-full text-indigo-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">费用风险管理</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 rounded-full text-yellow-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">品牌客户对接</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-teal-500/20 border border-cyan-500/30 rounded-full text-cyan-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">跨部门协作</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-violet-500/20 to-purple-500/20 border border-violet-500/30 rounded-full text-violet-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">投流素材优化</span>
+                        <span class="px-4 py-2 bg-gradient-to-r from-fuchsia-500/20 to-pink-500/20 border border-fuchsia-500/30 rounded-full text-fuchsia-300 text-sm font-medium hover:scale-105 transition-transform cursor-default">数据复盘分析</span>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-700">
+                        <h4 class="text-sm font-semibold text-slate-400 mb-4">服务行业</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag text-xs">家电</span>
+                            <span class="tag tag-purple text-xs">母婴</span>
+                            <span class="tag tag-gold text-xs">食品</span>
+                            <span class="tag text-xs" style="background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); color: #ec4899;">美妆护肤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass-card rounded-3xl p-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-500 via-purple-500 to-orange-500"></div>
+                
+                <h2 class="text-3xl font-bold mb-4 text-white">期待与您合作</h2>
+                <p class="text-slate-400 mb-8">6年电商媒介经验 · 全平台统筹能力 · 数据驱动增长</p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-8">
+                    <a href="mailto:735197636@qq.com" class="flex items-center gap-3 px-6 py-3 bg-slate-800/50 rounded-full border border-slate-700 hover:border-sky-500/50 hover:bg-slate-800 transition-all group">
+                        <svg class="w-5 h-5 text-sky-500 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="text-slate-300">735197636@qq.com</span>
+                    </a>
+                    
+                    <a href="tel:15767988942" class="flex items-center gap-3 px-6 py-3 bg-slate-800/50 rounded-full border border-slate-700 hover:border-purple-500/50 hover:bg-slate-800 transition-all group">
+                        <svg class="w-5 h-5 text-purple-500 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <span class="text-slate-300">157 6798 8942</span>
+                    </a>
+                </div>
+                
+                <div class="text-sm text-slate-500">
+                    <p>深圳大学 · 市场营销专业 · 本科</p>
+                    <p class="mt-2">28岁 · 6年工作经验 · 期望薪资：13k-16k</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-600 text-sm border-t border-slate-800">
+        <p>© 2025 黄晓宝 | 电商媒介商务项目报告</p>
+    </footer>
+
+    <script>
+        // 注册GSAP插件
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // 数字滚动动画
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const isDecimal = target % 1 !== 0;
+            
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: isDecimal ? 0.1 : 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: "top 80%",
+                    once: true
+                },
+                onUpdate: function() {
+                    if (isDecimal) {
+                        counter.innerHTML = parseFloat(this.targets()[0].innerHTML).toFixed(1);
+                    } else {
+                        counter.innerHTML = Math.ceil(this.targets()[0].innerHTML);
+                    }
+                }
+            });
+        });
+        
+        // 进度条动画
+        const progressBars = document.querySelectorAll('.progress-fill');
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            
+            gsap.to(bar, {
+                width: width,
+                duration: 1.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 85%",
+                    once: true
+                }
+            });
+        });
+        
+        // 卡片入场动画
+        gsap.utils.toArray('.glass-card').forEach((card, i) => {
+            gsap.from(card, {
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    once: true
+                }
+            });
+        });
+        
+        // 导航栏显示/隐藏
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('nav-visible');
+            } else {
+                navbar.classList.remove('nav-visible');
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
